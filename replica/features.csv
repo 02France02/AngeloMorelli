@@ -1,0 +1,23 @@
+feature,area,priority,original,clone,notes
+Header sticky con menu ancore,navigazione,must,yes,no,hamburger su mobile
+Hero con ritratto e 2 CTA,hero,must,yes,no,
+Contatori numeri chiave,hero,should,no,no,miglioria
+Sezione Chi sono,contenuto,must,yes,no,testi originali
+Card percorsi Vendere/Acquistare/Locare/Valutare,contenuto,must,yes,no,CTA preselezionano il motivo
+Processo di vendita e acquisto a step,contenuto,must,yes,no,
+Metodo in 4 passi,contenuto,must,yes,no,Appuntamento e consulenza
+Zone servite come chip,contenuto,should,yes,no,
+Mappa interattiva zone,contenuto,must,no,no,Leaflet + lista sincronizzata
+Sezione ufficio con indirizzo e orari,contenuto,should,no,no,orari inventati
+Recensioni reali,prova sociale,must,yes,no,3 da RealAdvisor
+Storie di successo / immobili in evidenza,prova sociale,could,yes,skip,vuote nell'originale
+Form di contatto con motivo,conversione,must,yes,no,invio via WhatsApp/mailto
+Pulsanti Chiama/WhatsApp/Email,conversione,must,yes,no,
+Bottom-bar mobile,conversione,must,yes,no,
+Banner cookie,legale,could,yes,skip,nessun cookie di tracciamento usato
+Informativa privacy,legale,should,yes,no,testo breve
+SEO + JSON-LD,tecnico,should,partial,no,
+Accessibilità (skip-link/focus/aria),tecnico,must,partial,no,
+Widget AgentPricing,terzi,could,yes,skip,servizio di terzi
+Logo/brand CENTURY 21,brand,could,yes,skip,non clonabile
+Numeri REA/P.IVA,legale,should,yes,no,da inserire da Angelo
