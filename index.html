@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Angelo Morelli · Agente immobiliare a Brindisi | Soluzioni Immobiliari</title>
-  <meta name="description" content="Angelo Morelli, agente immobiliare a Brindisi con circa 20 anni di esperienza: compravendita, locazioni e valutazioni gratuite in provincia di Brindisi, Lecce e Valle d'Itria.">
+  <meta name="description" content="Angelo Morelli, agente immobiliare a Brindisi con circa 20 anni di esperienza: consulenza, compravendita, locazioni e valutazioni gratuite in provincia di Brindisi, Lecce e Valle d'Itria.">
   <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/webp" href="assets/img/logo.webp">
   <link rel="apple-touch-icon" href="assets/img/logo.webp">
@@ -14,16 +14,16 @@
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Angelo Morelli · Soluzioni Immobiliari">
   <meta property="og:title" content="Angelo Morelli · Agente immobiliare a Brindisi">
-  <meta property="og:description" content="Soluzioni immobiliari costruite sulla fiducia. Compravendita, locazioni e valutazioni gratuite.">
+  <meta property="og:description" content="Soluzioni immobiliari costruite sulla fiducia. Consulenza, compravendita, locazioni e valutazioni gratuite.">
   <meta property="og:image" content="assets/img/angelo-ritratto.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 
@@ -32,7 +32,7 @@
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "Angelo Morelli · Soluzioni Immobiliari",
-    "description": "Agente immobiliare a Brindisi: compravendita, locazioni, consulenza e valutazioni immobiliari.",
+    "description": "Agente immobiliare a Brindisi: consulenza, compravendita, locazioni e valutazioni immobiliari gratuite.",
     "image": "assets/img/angelo-ritratto.webp",
     "logo": "assets/img/logo.webp",
     "telephone": "+393334445556",
@@ -42,6 +42,7 @@
       "@type": "PostalAddress",
       "streetAddress": "Via Taranto 77",
       "addressLocality": "Brindisi",
+      "postalCode": "72100",
       "addressRegion": "BR",
       "addressCountry": "IT"
     },
@@ -50,6 +51,16 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "19:30" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
     ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servizi",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulenza immobiliare" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Compravendita immobiliare" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Locazioni" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Valutazione immobiliare gratuita" } }
+      ]
+    },
     "areaServed": ["Brindisi","Mesagne","Lecce","Ostuni","Carovigno","San Vito dei Normanni","Ceglie Messapica","Fasano","Francavilla Fontana","Oria","Monopoli","Otranto"]
   }
   </script>
@@ -63,24 +74,25 @@
         <span class="brand-name">Angelo Morelli</span>
         <span class="brand-sub">Soluzioni Immobiliari</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="visually-hidden">Apri il menu</span>
-      </button>
       <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
         <ul>
-          <li><a href="#chi-sono">Chi sono</a></li>
           <li><a href="#servizi">Servizi</a></li>
-          <li><a href="#metodo">Metodo</a></li>
+          <li><a href="#chi-sono">Chi sono</a></li>
           <li><a href="#zone">Zone</a></li>
           <li><a href="#recensioni">Recensioni</a></li>
           <li><a href="#contatti">Contatti</a></li>
         </ul>
+      </nav>
+      <div class="header-actions">
         <a class="btn btn-gold btn-sm header-phone" href="tel:+393334445556">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          333 444 5556
+          Chiama<span class="ph-num"> 333 444 5556</span>
         </a>
-      </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Apri il menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -95,30 +107,53 @@
       <div class="container hero-content">
         <p class="eyebrow">Agente immobiliare · Brindisi</p>
         <h1 id="hero-title">Soluzioni immobiliari <em>costruite sulla fiducia.</em></h1>
-        <p class="lead">Vendere, acquistare o affittare casa è una scelta importante. La affronto con te dall'inizio alla fine, con metodo, trasparenza e la cura di chi conosce il territorio da vent'anni.</p>
+        <p class="lead">Vendere, acquistare o affittare casa: ti seguo io, dall'inizio al rogito.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#contatti" data-motivo="valutazione">Richiedi una valutazione</a>
-          <a class="btn btn-outline" href="#contatti">Contattami</a>
+          <a class="btn btn-gold btn-lg" href="?motivo=valutazione#contatti" data-motivo="valutazione">Richiedi una valutazione gratuita</a>
+          <a class="btn btn-outline btn-lg" href="tel:+393334445556">Chiama ora</a>
         </div>
-        <dl class="stats">
-          <div class="stat">
-            <dt class="visually-hidden">Anni di esperienza</dt>
-            <dd><span class="stat-num" data-count="20">20</span><span class="stat-label">anni di esperienza</span></dd>
-          </div>
-          <div class="stat">
-            <dt class="visually-hidden">Immobili venduti</dt>
-            <dd><span class="stat-num" data-count="9">9</span><span class="stat-label">immobili venduti negli ultimi 24 mesi</span></dd>
-          </div>
-          <div class="stat">
-            <dt class="visually-hidden">Valutazione media</dt>
-            <dd><span class="stat-num"><span data-count="5" data-decimals="1">5,0</span><small>/5</small></span><span class="stat-label">valutazione dei clienti</span></dd>
-          </div>
-        </dl>
+        <ul class="trust" aria-label="In numeri">
+          <li><b>20</b><span>anni di esperienza</span></li>
+          <li><b>9</b><span>vendite in 24 mesi</span></li>
+          <li><b>5,0<small>/5</small></b><span>su RealAdvisor</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- 2. CHI SONO -->
-    <section class="section" id="chi-sono" aria-labelledby="chi-title">
+    <!-- 2. SERVIZI -->
+    <section class="section section-dark" id="servizi" aria-labelledby="servizi-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Servizi</p>
+          <h2 id="servizi-title">Come posso <em>aiutarti.</em></h2>
+        </header>
+        <ul class="cards">
+          <li class="card card-big reveal">
+            <h3>Consulenza</h3>
+            <p>Analizzo la tua situazione e ti dico con chiarezza possibilità, tempi e costi, prima di qualsiasi impegno.</p>
+            <a class="btn btn-gold" href="?motivo=consulenza#contatti" data-motivo="consulenza">Richiedi una consulenza <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="card card-big reveal">
+            <h3>Compravendita</h3>
+            <p>Prezzo giusto, verifiche accurate e trattativa nel tuo interesse, per vendere o acquistare fino al rogito.</p>
+            <a class="btn btn-gold" href="?motivo=compravendita#contatti" data-motivo="compravendita">Parliamo di compravendita <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="card reveal">
+            <h3>Locazioni</h3>
+            <p>Inquilini selezionati, contratti chiari, gestione serena.</p>
+            <a class="card-link" href="?motivo=locazione#contatti" data-motivo="locazione">Parliamo di locazione <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="card reveal">
+            <h3>Valutazione gratuita</h3>
+            <p>Una stima motivata, basata sui dati reali di mercato in zona.</p>
+            <a class="card-link" href="?motivo=valutazione#contatti" data-motivo="valutazione">Richiedi la valutazione <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. CHI SONO -->
+    <section class="section section-ivory" id="chi-sono" aria-labelledby="chi-title">
       <div class="container split">
         <figure class="split-media reveal">
           <picture>
@@ -128,117 +163,26 @@
         <div class="split-text reveal">
           <p class="eyebrow">Chi sono</p>
           <h2 id="chi-title">Vent'anni di mestiere, <em>una persona sola</em> a seguirti.</h2>
-          <p>Mi chiamo Angelo Morelli e da circa vent'anni lavoro nel settore immobiliare tra Brindisi, il Salento e la Valle d'Itria. In questo tempo ho imparato che ogni casa racconta una storia diversa, e che dietro ogni trattativa ci sono persone, tempi e aspettative da rispettare.</p>
-          <p>Il mio tratto distintivo è la <strong>professionalità meticolosa</strong>: verifico ogni documento, studio il mercato della zona, preparo ogni visita come se fosse l'unica. Prima di proporre una strategia ascolto, perché la soluzione giusta nasce dalle tue esigenze, non da un modello prestabilito.</p>
+          <p>Sono Angelo Morelli e da circa vent'anni lavoro nel settore immobiliare tra Brindisi, il Salento e la Valle d'Itria. Dietro ogni trattativa ci sono persone, tempi e aspettative da rispettare: per questo ascolto prima di proporre.</p>
           <ul class="values">
-            <li><strong>Ascolto</strong> — obiettivi e tempi sono tuoi, io li rendo concreti.</li>
-            <li><strong>Trasparenza</strong> — prezzi motivati, costi chiari, aggiornamenti costanti.</li>
-            <li><strong>Cura del dettaglio</strong> — dalla prima visita fino al rogito.</li>
+            <li><strong>Professionalità</strong> Esperienza sul territorio e mercato studiato caso per caso.</li>
+            <li><strong>Meticolosità</strong> Ogni documento verificato, ogni visita preparata.</li>
+            <li><strong>Trasparenza</strong> Prezzi motivati, costi chiari, aggiornamenti costanti.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 3. COME POSSO AIUTARTI -->
-    <section class="section section-dark" id="servizi" aria-labelledby="aiuto-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Come posso aiutarti</p>
-          <h2 id="aiuto-title">Consulenza e compravendita, <em>in ogni fase.</em></h2>
-          <p>Seguo personalmente compravendite e locazioni, residenziali e non: un unico interlocutore per ogni esigenza.</p>
-        </header>
-        <ol class="cards">
-          <li class="card reveal">
-            <span class="card-num" aria-hidden="true">01</span>
-            <h3>Vendere</h3>
-            <p>Prezzo corretto, presentazione curata e acquirenti selezionati, per vendere bene e nei tempi giusti.</p>
-            <a class="card-link" href="?motivo=vendere#contatti" data-motivo="vendere">Voglio vendere <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="card reveal">
-            <span class="card-num" aria-hidden="true">02</span>
-            <h3>Acquistare</h3>
-            <p>Ricerca mirata, verifiche tecniche e documentali, trattativa condotta nel tuo interesse.</p>
-            <a class="card-link" href="?motivo=acquistare#contatti" data-motivo="acquistare">Voglio acquistare <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="card reveal">
-            <span class="card-num" aria-hidden="true">03</span>
-            <h3>Locare</h3>
-            <p>Selezione degli inquilini, contratti chiari e gestione serena del rapporto di locazione.</p>
-            <a class="card-link" href="?motivo=locazione#contatti" data-motivo="locazione">Parliamo di locazione <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="card reveal">
-            <span class="card-num" aria-hidden="true">04</span>
-            <h3>Valutare</h3>
-            <p>Una stima gratuita e argomentata, basata sui dati reali delle compravendite in zona.</p>
-            <a class="card-link" href="?motivo=valutazione#contatti" data-motivo="valutazione">Richiedi la valutazione <span aria-hidden="true">→</span></a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 4. SERVIZI IN DETTAGLIO -->
-    <section class="section" aria-labelledby="dettaglio-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Servizi in dettaglio</p>
-          <h2 id="dettaglio-title">Un percorso chiaro, <em>per chi vende e per chi compra.</em></h2>
-        </header>
-        <div class="detail-grid">
-          <article class="detail reveal">
-            <h3>Consulenza per chi vende</h3>
-            <ol class="steps">
-              <li><strong>Analisi dell'immobile</strong> — sopralluogo, verifica di documenti, conformità e punti di forza.</li>
-              <li><strong>Prezzo di mercato</strong> — studio delle vendite comparabili in zona per un prezzo credibile.</li>
-              <li><strong>Presentazione</strong> — servizio fotografico professionale e annunci curati nei dettagli.</li>
-              <li><strong>Trattativa e rogito</strong> — gestione delle proposte e assistenza fino alla firma dal notaio.</li>
-            </ol>
-          </article>
-          <article class="detail reveal">
-            <h3>Consulenza per chi acquista</h3>
-            <ol class="steps">
-              <li><strong>Ascolto delle esigenze</strong> — budget, zona, tempi e priorità definiti insieme.</li>
-              <li><strong>Selezione mirata</strong> — solo immobili in linea con ciò che cerchi, senza visite inutili.</li>
-              <li><strong>Verifiche</strong> — controllo urbanistico, catastale e ipotecario prima di ogni proposta.</li>
-              <li><strong>Accompagnamento</strong> — trattativa, compromesso e rogito, sempre al tuo fianco.</li>
-            </ol>
-          </article>
-          <article class="detail detail-highlight reveal">
-            <h3>Valutazione immobiliare gratuita</h3>
-            <p>Vuoi sapere quanto vale davvero la tua casa? Effettuo un sopralluogo senza impegno e ti consegno una stima motivata, costruita su dati di mercato reali e non su cifre di comodo.</p>
-            <a class="btn btn-gold" href="?motivo=valutazione#contatti" data-motivo="valutazione">Prenota la valutazione</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. METODO -->
-    <section class="section section-ivory" id="metodo" aria-labelledby="metodo-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow">Il metodo</p>
-          <h2 id="metodo-title">Appuntamento e consulenza: <em>tutto parte da qui.</em></h2>
-        </header>
-        <ol class="method">
-          <li class="reveal"><span class="method-num" aria-hidden="true">1</span><h3>Appuntamento</h3><p>Ci incontriamo in ufficio o presso l'immobile, con calma e senza impegno.</p></li>
-          <li class="reveal"><span class="method-num" aria-hidden="true">2</span><h3>Consulenza</h3><p>Analizzo la tua situazione e ti spiego con chiarezza possibilità, tempi e costi.</p></li>
-          <li class="reveal"><span class="method-num" aria-hidden="true">3</span><h3>Strategia</h3><p>Definiamo insieme un piano su misura: prezzo, promozione, selezione, trattativa.</p></li>
-          <li class="reveal"><span class="method-num" aria-hidden="true">4</span><h3>Accompagnamento fino al rogito</h3><p>Ti seguo in ogni passaggio, fino alla firma dal notaio e alla consegna delle chiavi.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6. ZONE -->
+    <!-- 4. ZONE -->
     <section class="section" id="zone" aria-labelledby="zone-title">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow">Zone operative</p>
           <h2 id="zone-title">Dalla Valle d'Itria <em>al Salento.</em></h2>
-          <p>Opero principalmente in provincia di Brindisi e nei comuni vicini delle province di Lecce e Bari.</p>
         </header>
         <div class="zones reveal">
           <div class="map-wrap">
             <div id="map" class="map" role="region" aria-label="Mappa interattiva delle zone operative"></div>
-            <p class="map-hint" aria-hidden="true">Clicca sulla mappa per abilitare lo zoom</p>
           </div>
           <div class="zone-list-wrap">
             <h3 class="zone-list-title">Comuni serviti</h3>
@@ -262,34 +206,7 @@
       </div>
     </section>
 
-    <!-- 7. UFFICIO -->
-    <section class="section section-ivory" id="ufficio" aria-labelledby="ufficio-title">
-      <div class="container split split-reverse">
-        <figure class="split-media reveal">
-          <picture>
-            <img src="assets/img/ufficio.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="Interno dell'ufficio: bancone in marmo bianco con finiture in ottone, piante e grandi vetrate sulla città">
-          </picture>
-        </figure>
-        <div class="split-text reveal">
-          <p class="eyebrow">L'ufficio</p>
-          <h2 id="ufficio-title">Ti aspetto <em>a Brindisi.</em></h2>
-          <address class="office-address">
-            Via Taranto 77<br>72100 Brindisi (BR)
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Orari di apertura</caption>
-            <tbody>
-              <tr><th scope="row">Lunedì – Venerdì</th><td>9:00 – 13:00 · 16:00 – 19:30</td></tr>
-              <tr><th scope="row">Sabato</th><td>9:00 – 13:00</td></tr>
-              <tr><th scope="row">Altri orari</th><td>Su appuntamento</td></tr>
-            </tbody>
-          </table>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Taranto+77+Brindisi" target="_blank" rel="noopener">Apri in Google Maps <span aria-hidden="true">↗</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. RECENSIONI -->
+    <!-- 5. RECENSIONI -->
     <section class="section section-dark" id="recensioni" aria-labelledby="rec-title">
       <div class="container">
         <header class="section-head reveal">
@@ -313,25 +230,40 @@
           </figure>
           <figure class="review reveal">
             <p class="stars" role="img" aria-label="5 stelle su 5">★★★★★</p>
-            <blockquote><p>«Ho conosciuto Angelo per la vendita del mio appartamento. A differenza di altri agenti, mi ha colpito il suo atteggiamento professionale e amichevole, che mi ha convinto subito ad affidare a lui la vendita. Mi è stato fornito uno studio sulle vendite nella zona per capire il prezzo più giusto. Hanno fatto foto professionali dell'appartamento e in meno di un mese ho venduto al prezzo richiesto. Gli sono grato per il suo aiuto. Per me è stato non solo l'agente che ha venduto la mia casa, ma un amico che mi ha aiutato in un momento complicato.»</p></blockquote>
+            <blockquote><p>«A differenza di altri agenti, mi ha colpito il suo atteggiamento professionale e amichevole […] Mi è stato fornito uno studio sulle vendite nella zona per capire il prezzo più giusto. Hanno fatto foto professionali dell'appartamento e in meno di un mese ho venduto al prezzo richiesto. […] Per me è stato non solo l'agente che ha venduto la mia casa, ma un amico che mi ha aiutato in un momento complicato.»</p></blockquote>
             <figcaption><strong>Vincenzo S.</strong> <span class="verified">Verificato</span><span class="badge">Recensione su RealAdvisor</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 9. CONTATTI -->
-    <section class="section" id="contatti" aria-labelledby="contatti-title">
+    <!-- 6. CONTATTI (include ufficio) -->
+    <section class="section section-ivory" id="contatti" aria-labelledby="contatti-title">
       <div class="container contact">
         <div class="contact-info reveal">
-          <p class="eyebrow">Contatti</p>
-          <h2 id="contatti-title">Parliamone <em>con calma.</em></h2>
-          <p>Scrivimi o chiamami: ti rispondo personalmente, di solito entro la giornata lavorativa.</p>
-          <ul class="contact-cards">
-            <li><a href="tel:+393334445556"><span class="cc-label">Telefono</span><span class="cc-value">333 444 5556</span></a></li>
-            <li><a href="https://wa.me/393334445556" target="_blank" rel="noopener"><span class="cc-label">WhatsApp</span><span class="cc-value">Scrivimi su WhatsApp</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
-            <li><a href="mailto:angelomorelli@gmail.com"><span class="cc-label">Email</span><span class="cc-value">angelomorelli@gmail.com</span></a></li>
-          </ul>
+          <figure class="contact-photo">
+            <picture>
+              <img src="assets/img/ufficio.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="Interno dell'ufficio: bancone in marmo bianco con finiture in ottone, piante e grandi vetrate sulla città">
+            </picture>
+          </figure>
+          <div class="contact-card">
+            <h2 id="contatti-title">Parliamone <em>con calma.</em></h2>
+            <ul class="contact-links">
+              <li><a class="btn btn-gold" href="tel:+393334445556">Telefono <span class="cl-val">333 444 5556</span></a></li>
+              <li><a class="btn btn-outline" href="https://wa.me/393334445556" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
+              <li><a class="btn btn-outline" href="mailto:angelomorelli@gmail.com">Email</a></li>
+            </ul>
+            <address class="office-address">Via Taranto 77, 72100 Brindisi (BR)</address>
+            <table class="hours">
+              <caption class="visually-hidden">Orari di apertura</caption>
+              <tbody>
+                <tr><th scope="row">Lun – Ven</th><td>9:00 – 13:00 · 16:00 – 19:30</td></tr>
+                <tr><th scope="row">Sabato</th><td>9:00 – 13:00</td></tr>
+                <tr><th scope="row">Altri orari</th><td>Su appuntamento</td></tr>
+              </tbody>
+            </table>
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Taranto+77+Brindisi" target="_blank" rel="noopener">Apri in Google Maps <span aria-hidden="true">↗</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a>
+          </div>
         </div>
 
         <form class="contact-form reveal" id="contact-form" novalidate>
@@ -352,23 +284,23 @@
             </div>
             <div class="field">
               <label for="f-tel">Telefono</label>
-              <input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ \(\)\.\-]{6,20}">
+              <input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="(?:[0-9+ \-]|[\(\)]|\.){6,20}">
             </div>
           </div>
           <div class="field">
             <label for="f-motivo">Motivo del contatto *</label>
             <select id="f-motivo" name="motivo" required>
               <option value="">Seleziona…</option>
-              <option value="vendere">Voglio vendere</option>
-              <option value="acquistare">Voglio acquistare</option>
+              <option value="consulenza">Consulenza</option>
+              <option value="compravendita">Compravendita</option>
               <option value="locazione">Locazione</option>
-              <option value="valutazione">Vorrei una valutazione</option>
+              <option value="valutazione">Valutazione gratuita</option>
               <option value="altro">Altro</option>
             </select>
           </div>
           <div class="field">
             <label for="f-msg">Messaggio *</label>
-            <textarea id="f-msg" name="messaggio" rows="5" required maxlength="1500"></textarea>
+            <textarea id="f-msg" name="messaggio" rows="4" required maxlength="1500"></textarea>
           </div>
           <div class="field field-check">
             <input id="f-privacy" name="privacy" type="checkbox" required>
@@ -385,7 +317,7 @@
     </section>
   </main>
 
-  <!-- 10. FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -427,11 +359,11 @@
     <h2 id="privacy-title">Informativa privacy</h2>
     <p>Titolare del trattamento è Angelo Morelli, Via Taranto 77, Brindisi (BR), email angelomorelli@gmail.com.</p>
     <p>Questo sito non raccoglie né memorizza dati tramite il modulo di contatto: le informazioni inserite vengono composte nel tuo dispositivo e inviate solo se scegli di farlo tramite WhatsApp o il tuo programma di posta. I dati ricevuti sono usati esclusivamente per rispondere alla tua richiesta e non vengono ceduti a terzi.</p>
-    <p>La mappa utilizza tile di OpenStreetMap e i caratteri sono forniti da Google Fonts: questi servizi possono ricevere l'indirizzo IP del tuo dispositivo. Puoi esercitare in ogni momento i diritti previsti dal Regolamento UE 2016/679 scrivendo all'indirizzo email indicato.</p>
+    <p>La mappa utilizza i dati di OpenFreeMap (OpenMapTiles, OpenStreetMap), i caratteri sono forniti da Google Fonts e le librerie da unpkg: questi servizi possono ricevere l'indirizzo IP del tuo dispositivo. Puoi esercitare in ogni momento i diritti previsti dal Regolamento UE 2016/679 scrivendo all'indirizzo email indicato.</p>
     <form method="dialog"><button class="btn btn-gold btn-sm" type="submit">Chiudi</button></form>
   </dialog>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

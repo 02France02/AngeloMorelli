@@ -29,42 +29,24 @@
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* Counter animati */
-  const fmt = (n, d) => n.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const dec = parseInt(el.dataset.decimals || '0', 10);
-    if (reduceMotion) { el.textContent = fmt(target, dec); return; }
-    const start = performance.now(), dur = 1600;
-    const step = (t) => {
-      const p = Math.min((t - start) / dur, 1);
-      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)), dec);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
-  /* Reveal on scroll + counter */
+  /* Reveal on scroll */
   const reveals = document.querySelectorAll('.reveal');
-  const counters = document.querySelectorAll('[data-count]');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        if (en.target.dataset.count) animateCount(en.target);
-        else en.target.classList.add('is-visible');
+        en.target.classList.add('is-visible');
         io.unobserve(en.target);
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach((el) => io.observe(el));
-    counters.forEach((el) => { el.textContent = fmt(0, parseInt(el.dataset.decimals || '0', 10)); io.observe(el); });
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
   /* Preselezione motivo (?motivo=...#contatti) */
   const motivo = document.getElementById('f-motivo');
-  const MOTIVI = ['vendere', 'acquistare', 'locazione', 'valutazione', 'altro'];
+  const MOTIVI = ['consulenza', 'compravendita', 'locazione', 'valutazione', 'altro'];
   const setMotivo = (v) => { if (MOTIVI.includes(v)) motivo.value = v; };
   setMotivo(new URLSearchParams(location.search).get('motivo'));
   document.addEventListener('click', (e) => {
@@ -155,7 +137,7 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Mappa zone (Leaflet) */
+  /* Mappa zone (MapLibre + OpenFreeMap) */
   const CITIES = [
     ['Brindisi', 40.6327, 17.9418, 'Sede dell\'ufficio: centro, quartieri residenziali e litorale.'],
     ['Mesagne', 40.5590, 17.8076, 'Centro storico e nuove zone residenziali.'],
@@ -182,48 +164,60 @@
   };
 
   const initMap = () => {
-    if (!window.L) return fallback();
-    const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    const icon = L.divIcon({ className: '', html: '<div class="map-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 26], popupAnchor: [0, -24] });
-    const markers = CITIES.map(([name, lat, lng, note], i) => {
-      const m = L.marker([lat, lng], { icon, title: name, alt: name }).addTo(map);
-      m.bindPopup('<strong>' + name + '</strong>' + note);
-      m.on('click', () => setActive(i));
-      return m;
-    });
-    const bounds = L.latLngBounds(CITIES.map((c) => [c[1], c[2]]));
-    map.fitBounds(bounds, { padding: [30, 30] });
-    // riadatta la vista se il contenitore cambia dimensione, finché l'utente non interagisce
+    if (!window.maplibregl) return fallback();
+    let map, loaded = false;
+    try {
+      map = new maplibregl.Map({
+        container: mapEl,
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        center: [17.9, 40.6], zoom: 8,
+        cooperativeGestures: true,
+        attributionControl: { compact: false }, // attribuzione OpenFreeMap dallo stile
+        locale: {
+          'CooperativeGesturesHandler.WindowsHelpText': 'Usa Ctrl + scorrimento per zoomare la mappa',
+          'CooperativeGesturesHandler.MacHelpText': 'Usa ⌘ + scorrimento per zoomare la mappa',
+          'CooperativeGesturesHandler.MobileHelpText': 'Usa due dita per spostare la mappa'
+        }
+      });
+    } catch (err) { return fallback(); } // es. WebGL non disponibile
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    // errori di tile isolati non contano: fallback solo se lo stile non si carica
+    map.on('load', () => { loaded = true; });
+    map.on('error', () => { if (!loaded) { map.remove(); fallback(); } });
+
+    const bounds = new maplibregl.LngLatBounds();
+    const fit = () => map.fitBounds(bounds, { padding: 30, animate: false });
     let touched = false;
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(() => {
-        map.invalidateSize();
-        if (!touched) map.fitBounds(bounds, { padding: [30, 30] });
-      }).observe(mapEl);
-    }
+    const markers = CITIES.map(([name, lat, lng, note], i) => {
+      bounds.extend([lng, lat]);
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'map-marker';
+      el.setAttribute('aria-label', name);
+      el.innerHTML = '<div class="map-pin"></div>';
+      const popup = new maplibregl.Popup({ offset: 28, maxWidth: '260px' })
+        .setHTML('<strong>' + name + '</strong>' + note);
+      popup.on('open', () => setActive(i));
+      return new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
+    });
+    fit();
+    // riadatta la vista se il contenitore cambia dimensione, finché l'utente non interagisce
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (!touched) fit(); }).observe(mapEl);
+    map.on('mousedown touchstart wheel', () => { touched = true; });
 
     function setActive(i) {
       touched = true;
       cityButtons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     }
     cityButtons.forEach((b) => b.addEventListener('click', () => {
-      const i = Number(b.dataset.city);
-      setActive(i);
-      map.flyTo(markers[i].getLatLng(), 12, { animate: !reduceMotion, duration: 0.8 });
-      markers[i].openPopup();
+      const m = markers[Number(b.dataset.city)];
+      setActive(Number(b.dataset.city));
+      map.flyTo({ center: m.getLngLat(), zoom: 11.5, duration: reduceMotion ? 0 : 800 });
+      if (!m.getPopup().isOpen()) m.togglePopup();
     }));
-
-    // zoom con rotella solo dopo un click sulla mappa
-    const enable = () => { touched = true; map.scrollWheelZoom.enable(); mapWrap.classList.add('is-active'); };
-    map.on('click focus', enable);
-    mapEl.addEventListener('mouseleave', () => { map.scrollWheelZoom.disable(); mapWrap.classList.remove('is-active'); });
   };
 
-  // Leaflet è caricato con defer prima di questo script
+  // MapLibre è caricato con defer prima di questo script
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMap);
   else initMap();
 })();
